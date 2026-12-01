@@ -39,6 +39,8 @@ Our interactive platform is live at **[app.gointerview.dev](https://app.gointerv
   </a>
 </div>
 
+🦀 **Learning Rust too?** Try **[Rust Interview Practice](https://github.com/RezaSi/rust-interview-practice)**, the Rust sibling of this repository: the same 30 classic challenges, plus crate tracks for tokio, axum, serde and clap, and notes in every challenge on what changes when you come from Go.
+
 ---
 
 ## Visual Overview
