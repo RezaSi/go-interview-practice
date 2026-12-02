@@ -17,27 +17,33 @@ import (
 // For example:
 // Input: "The quick brown fox jumps over the lazy dog."
 // Output: map[string]int{"the": 2, "quick": 1, "brown": 1, "fox": 1, "jumps": 1, "over": 1, "lazy": 1, "dog": 1}
-func CountWordFrequency(text string) map[string]int {
-	// Step 1: Clean the text by turning any non-letter/non-digit into a space, 
-	// and convert everything to lowercase on the fly.
-	cleaned := strings.Map(func(r rune) rune {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
-			return unicode.ToLower(r)
-		}
-		if r == '\'' || r == '’' {
-			return -1 // Returning a negative value drops the character in strings.Map
-		}
-		return ' ' // Replace punctuation, hyphens, and symbols with spaces
-	}, text)
-
-	// Step 2: Split the cleaned text into words by spaces
-	sp := strings.Fields(cleaned)
-	
-	// Step 3: Count word frequencies
-	words := make(map[string]int)
-	for _, w := range sp {
-		words[w]++
+func isSplitter(r rune) bool {
+	if unicode.IsLetter(r) || unicode.IsDigit(r) || r == '\'' || r == '’' {
+		return false
 	}
+	return true
+}
 
-	return words
+func CountWordFrequency(text string) map[string]int {
+	words := strings.FieldsFunc(text, isSplitter)
+	m := make(map[string]int)
+
+	for _, word := range words {
+		cleaned := CleanWord(word)
+		if cleaned != "" {
+			m[cleaned]++
+		}
+	}
+	return m
+}
+
+func CleanWord(word string) string {
+	lower := strings.ToLower(word)
+	var b strings.Builder
+	for _, r := range lower {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
 }
