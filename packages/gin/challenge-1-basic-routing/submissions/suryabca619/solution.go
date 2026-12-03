@@ -128,6 +128,7 @@ func updateUser(c *gin.Context) {
 	    c.JSON(404, Response{Success: false, Message: "User Not found"})
 	    return
 	}
+	user.ID = userID
 	users[index] = user
 	
 	c.JSON(200, Response{Success: true, Data: user})
