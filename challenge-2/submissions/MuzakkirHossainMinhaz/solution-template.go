@@ -22,10 +22,12 @@ func main() {
 
 // ReverseString returns the reversed string of s.
 func ReverseString(s string) string {
-	l := len(s)
-	var result string
-	for i := l - 1; i >= 0; i-- {
-		result = result + string(s[i])
-	}
+	r := []rune(s)
+
+    var result string
+    for i := len(r) - 1; i >= 0; i-- {
+        result += string(r[i])
+    }
+    
 	return result
 }
