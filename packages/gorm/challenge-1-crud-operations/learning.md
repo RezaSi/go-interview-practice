@@ -45,6 +45,53 @@ func ConnectDB() (*gorm.DB, error) {
 }
 ```
 
+### 3. Connecting to PostgreSQL
+The challenges use SQLite so the tests run without a database server, but most production GORM code runs on PostgreSQL. Your models and queries stay the same; only the driver and the connection string change. Keep your challenge submissions on SQLite, since that's what the tests run.
+
+To practice on PostgreSQL without installing it, use [Neon](https://neon.com), whose free plan needs no credit card. Sign up, create a project, click **Connect** in the Neon console and copy the connection string. It contains your database password, so put it in an environment variable rather than in your code, where it would end up in git. Keep the single quotes, since the string contains `&`:
+
+```bash
+export DATABASE_URL='postgresql://user:password@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
+```
+
+Then add GORM's PostgreSQL driver and open the database with it, the same way as with SQLite:
+
+```bash
+go get -u gorm.io/driver/postgres
+```
+
+```go
+import (
+    "errors"
+    "os"
+
+    "gorm.io/driver/postgres"
+    "gorm.io/gorm"
+)
+
+func ConnectPostgres() (*gorm.DB, error) {
+    dsn := os.Getenv("DATABASE_URL")
+    if dsn == "" {
+        return nil, errors.New("DATABASE_URL is not set")
+    }
+
+    db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+    if err != nil {
+        return nil, err
+    }
+
+    // Auto migrate the schema
+    err = db.AutoMigrate(&User{})
+    if err != nil {
+        return nil, err
+    }
+
+    return db, nil
+}
+```
+
+The tables `AutoMigrate` creates, and the rows you add, show up under **Postgres database** > **Tables** in the Neon console. Neon's [GORM guide](https://neon.com/guides/golang-gorm-postgres) builds a full example.
+
 ## Defining Models
 
 ### Basic Model Structure
