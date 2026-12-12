@@ -22,7 +22,7 @@ func CountWordFrequency(text string) map[string]int {
 	// Your implementation here
 	m := make(map[string]int)
 	text = strings.ToLower(text)
-	text = regexp.MustCompile(`[^1-9a-zA-Z\s\-]+`).ReplaceAllString(text, "")
+	text = regexp.MustCompile(`[^0-9\p{L}\s\-]+`).ReplaceAllString(text, "")
 	text = regexp.MustCompile(`[\s\-]+`).ReplaceAllString(text, " ")
 	for _, word := range strings.Split(text, " ") {
 		if len(word) < 1 {
