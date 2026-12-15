@@ -70,6 +70,7 @@
 | akolpakov-somehash | 8 | 8 |
 | alimkinpark | 8 | 8 |
 | amanabay | 8 | 8 |
+| anaswal | 8 | 8 |
 | anggavb | 8 | 8 |
 | anotnow | 8 | 8 |
 | ansmonjol | 8 | 8 |
@@ -98,6 +99,7 @@
 | deloz | 8 | 8 |
 | dgatla | 8 | 8 |
 | dimozavrrrik | 8 | 8 |
+| drproteus | 8 | 8 |
 | duj4 | 8 | 8 |
 | duplabe | 8 | 8 |
 | eksly | 8 | 8 |
