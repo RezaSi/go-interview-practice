@@ -509,6 +509,25 @@ The MIT License covers the code and the challenges. It doesn't cover the project
   </table>
 </div>
 
+### 🥉 Bronze Sponsors
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="https://neon.com" target="_blank">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://neon.com/brand/neon-logomark-dark-color.svg">
+            <img src="https://neon.com/brand/neon-logomark-light-color.svg" alt="Neon" width="80" height="80" style="border-radius: 20px; border: 2px solid #e1e5e9;">
+          </picture>
+        </a>
+        <br>
+        <sub>Sponsored by Neon</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
 ### 🏗️ Infrastructure Sponsors
 
 <div align="center">
