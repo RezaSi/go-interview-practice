@@ -38,6 +38,7 @@
 | GenkiSugiyama | 6 | 6 |
 | GinVlad | 6 | 6 |
 | GreenDude5 | 6 | 6 |
+| Harshithkv07 | 6 | 6 |
 | Hikitak | 6 | 6 |
 | Huansock | 6 | 6 |
 | IBraveMonkey | 6 | 6 |
